@@ -1,0 +1,208 @@
+{
+    "state_machine": "GenericStateMachine",
+    "type": "World",
+    "comment": "Apparition Lurking in Darkness",
+    "quest_id": 22018042,
+    "base_level": 93,
+    "minimum_item_rank": 0,
+    "discoverable": true,
+    "area_id": "MegadosysPlateau",
+    "order_conditions": [{"type": "MainQuestCompleted", "Param1": 30200}, {"type": "AreaRank", "Param1": 20, "Param2": 5}],
+    "news_image": 341,
+    "rewards": [
+        {
+            "type": "exp",
+            "amount": 37800
+        },
+        {
+            "type": "wallet",
+            "wallet_type": "Gold",
+            "amount": 5500
+        },
+        {
+            "type": "wallet",
+            "wallet_type": "RiftPoints",
+            "amount": 555
+        },
+        {
+            "type": "select",
+            "loot_pool": [
+                {
+                  "comment": "Royal Crest Medal (Megadosys District)",
+                  "item_id": 18820,
+                  "num": 5
+                },
+                {
+                  "comment": "Manticore Raw Pelt",
+                  "item_id": 17866,
+                  "num": 1
+                },
+                {
+                  "comment": "Panacea",
+                  "item_id": 41,
+                  "num": 3
+                }
+            ]
+        }
+    ],
+    "enemy_groups" : [
+        {
+            "stage_id": {
+                "id": 590,
+                "group_id": 200
+            },
+            "subgroup_id": 22,
+            "enemies": [
+                {
+                    "comment": "Ranged Soldier Dwarf Orc",
+                    "enemy_id": "0x015824",
+                    "level": 93,
+                    "exp": 4200
+                },
+                {
+                    "comment": "Ranged Soldier Dwarf Orc",
+                    "enemy_id": "0x015824",
+                    "level": 93,
+                    "exp": 4200
+                },
+                {
+                    "comment": "Ranged Soldier Dwarf Orc",
+                    "enemy_id": "0x015824",
+                    "level": 93,
+                    "exp": 4200
+                },
+                {
+                    "comment": "Axe Soldier Dwarf Orc",
+                    "enemy_id": "0x015821",
+                    "level": 93,
+                    "exp": 4200
+                }
+            ]
+        },
+        {
+            "stage_id": {
+                "id": 504,
+                "group_id": 1
+            },
+            "starting_index": 2,
+            "enemies": [
+                {
+                    "comment": "Wounded Ranged Soldier Dwarf Orc",
+                    "enemy_id": "0x015824",
+                    "named_enemy_params_id": 1480,
+                    "level": 93,
+                    "exp": 2260
+                },
+                {
+                    "comment": "Wounded Ranged Soldier Dwarf Orc",
+                    "enemy_id": "0x015824",
+                    "named_enemy_params_id": 1480,
+                    "level": 93,
+                    "exp": 2260
+                },
+                {
+                    "comment": "War-Ready Grimwarg (Light Armour)",
+                    "enemy_id": "0x010230",
+                    "infection_type": 2,
+                    "level": 93,
+                    "exp": 4200
+                },
+                {
+                    "comment": "War-Ready Grimwarg (Light Armour)",
+                    "enemy_id": "0x010230",
+                    "infection_type": 2,
+                    "level": 93,
+                    "exp": 4200
+                },
+                {
+                    "comment": "Fodden",
+                    "enemy_id": "0x015042",
+                    "level": 93,
+                    "exp": 50400,
+                    "is_boss": true
+                },
+                {
+                    "comment": "War-Ready Grimwarg (Light Armour)",
+                    "enemy_id": "0x010230",
+                    "infection_type": 2,
+                    "level": 93,
+                    "exp": 4200
+                }
+            ]
+        }
+    ],
+    "processes": [
+        {
+            "blocks": [
+                {
+                    "type": "Raw",
+                    "check_commands": [
+                        {"type": "IsMainQuestClear", "Param1": 30200},
+                        {"type": "CheckAreaRank", "Param1": 20, "Param2": 5},
+                        {"type": "StageNo", "Param1": 1026}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "result_commands": [
+                        {"type": "QstLayoutFlagOn", "Param1": 7377}
+                    ],
+                    "check_commands": [
+                        {"type": "IsEnemyFoundForOrder", "Param1": 1026, "Param2": 200, "Param3": -1}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "announce_type": "Accept",
+                    "result_commands": [
+                        {"type": "CallGeneralAnnounce", "Param1": 0, "Param2": 100035}
+                    ],
+                    "check_commands": [
+                        {"type": "DieEnemy", "Param1": 1026, "Param2": 200, "Param3": -1}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "announce_type": "Update",
+                    "result_commands": [
+                        {"type": "CallGeneralAnnounce", "Param1": 0, "Param2": 815},
+                        {"type": "QstLayoutFlagOn", "Param1": 7376}
+                    ],
+                    "check_commands": [
+                        {"type": "QuestOmSetTouch", "Param1": 1026, "Param2": 0, "Param3": 0}
+                    ]
+                },
+                {
+                    "type": "DiscoverEnemy",
+                    "announce_type": "CheckpointAndUpdate",
+                    "groups": [1],
+                    "result_commands": [
+                        {"type": "CallGeneralAnnounce", "Param1": 0, "Param2": 100036},
+                        {"type": "QstLayoutFlagOff", "Param1": 7376},
+                        {"type": "QstLayoutFlagOff", "Param1": 7377}
+                    ]
+                },
+                {
+                    "type": "KillGroup",
+                    "announce_type": "Update",
+                    "reset_group": false,
+                    "groups": [1]
+                }
+            ]
+        },
+        {
+            "blocks": [
+                {
+                    "type": "Raw",
+                    "check_commands": [
+                        {"type": "IsMyquestLayoutFlagOn", "Param1": 7377}
+                    ]
+                },
+                {
+                    "type": "SpawnGroup",
+                    "groups": [0]
+                }
+            ]
+        }
+    ]
+}

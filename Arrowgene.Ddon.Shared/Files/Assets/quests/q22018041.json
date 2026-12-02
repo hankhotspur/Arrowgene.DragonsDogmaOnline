@@ -117,7 +117,7 @@
                 {
                     "type": "Raw",
                     "check_commands": [
-                        {"type": "CheckAreaRank", "Param1": 20, "Param1": 1},
+                        {"type": "CheckAreaRank", "Param1": 20, "Param2": 1},
                         {"type": "StageNo", "Param1": 133}
                     ]
                 },

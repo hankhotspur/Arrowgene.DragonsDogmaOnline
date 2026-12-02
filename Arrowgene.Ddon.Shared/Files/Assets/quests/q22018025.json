@@ -1,0 +1,419 @@
+{
+    "state_machine": "GenericStateMachine",
+    "type": "World",
+    "comment": "The Orc Platoon Creeps Closer",
+    "quest_id": 22018025,
+    "base_level": 88,
+    "minimum_item_rank": 0,
+    "discoverable": true,
+    "area_id": "FeryanaWilderness",
+    "news_image": 334,
+    "rewards": [
+        {
+            "type": "exp",
+            "amount": 37800
+        },
+        {
+            "type": "wallet",
+            "wallet_type": "Gold",
+            "amount": 5500
+        },
+        {
+            "type": "wallet",
+            "wallet_type": "RiftPoints",
+            "amount": 555
+        },
+        {
+            "type": "select",
+            "loot_pool": [
+                {
+                  "comment": "Royal Crest Medal (Feryana District)",
+                  "item_id": 18819,
+                  "num": 5
+                },
+                {
+                  "comment": "Ogre's Horn",
+                  "item_id": 17865,
+                  "num": 1
+                },
+                {
+                  "comment": "Superior Healing Remedy",
+                  "item_id": 7555,
+                  "num": 10
+                }
+            ]
+        }
+    ],
+    "enemy_groups" : [
+        {
+            "stage_id": {
+                "id": 463,
+                "group_id": 70
+            },
+            "subgroup_id": 26,
+            "enemies": [
+                {
+                    "comment": "Heavy Soldier Dwarf Orc",
+                    "enemy_id": "0x015823",
+                    "level": 88,
+                    "exp": 4200
+                },
+                {
+                    "comment": "Heavy Soldier Dwarf Orc",
+                    "enemy_id": "0x015823",
+                    "level": 88,
+                    "exp": 4200
+                },
+                {
+                    "comment": "Heavy Soldier Dwarf Orc",
+                    "enemy_id": "0x015823",
+                    "level": 88,
+                    "exp": 4200
+                },
+                {
+                    "comment": "Heavy Soldier Dwarf Orc",
+                    "enemy_id": "0x015823",
+                    "level": 88,
+                    "exp": 4200
+                }
+            ]
+        },
+        {
+            "stage_id": {
+                "id": 463,
+                "group_id": 70
+            },
+            "subgroup_id": 26,
+            "enemies": [
+                {
+                    "comment": "Axe Soldier Dwarf Orc",
+                    "enemy_id": "0x015821",
+                    "level": 88,
+                    "exp": 4200
+                },
+                {
+                    "comment": "Axe Soldier Dwarf Orc",
+                    "enemy_id": "0x015821",
+                    "level": 88,
+                    "exp": 4200
+                },
+                {
+                    "comment": "Axe Soldier Dwarf Orc",
+                    "enemy_id": "0x015821",
+                    "level": 88,
+                    "exp": 4200
+                },
+                {
+                    "comment": "Axe Soldier Dwarf Orc",
+                    "enemy_id": "0x015821",
+                    "level": 88,
+                    "exp": 4200
+                }
+            ]
+        },
+        {
+            "stage_id": {
+                "id": 463,
+                "group_id": 76
+            },
+            "placement_type": "manual",
+            "enemies": [
+                {
+                    "comment": "Wounded Heavy Soldier Dwarf Orc",
+                    "enemy_id": "0x015823",
+                    "named_enemy_params_id": 1480,
+                    "level": 88,
+                    "exp": 2260,
+                    "index": 3
+                },
+                {
+                    "comment": "Wounded Heavy Soldier Dwarf Orc",
+                    "enemy_id": "0x015823",
+                    "named_enemy_params_id": 1480,
+                    "level": 88,
+                    "exp": 2260,
+                    "index": 4
+                },
+                {
+                    "comment": "Wounded Heavy Soldier Dwarf Orc",
+                    "enemy_id": "0x015823",
+                    "named_enemy_params_id": 1480,
+                    "level": 88,
+                    "exp": 2260,
+                    "index": 5
+                },
+                {
+                    "comment": "Wounded Heavy Soldier Dwarf Orc",
+                    "enemy_id": "0x015823",
+                    "named_enemy_params_id": 1480,
+                    "level": 88,
+                    "exp": 2260,
+                    "index": 6
+                },
+                {
+                    "comment": "War-Ready Ogre (Heavy Armour)",
+                    "enemy_id": "0x015510",
+                    "infection_type": 3,
+                    "level": 88,
+                    "exp": 21000,
+                    "is_boss": true,
+                    "index": 8
+                },
+                {
+                    "comment": "Wounded Heavy Soldier Dwarf Orc",
+                    "enemy_id": "0x015823",
+                    "named_enemy_params_id": 1480,
+                    "level": 88,
+                    "exp": 4200,
+                    "index": 9
+                },
+                {
+                    "comment": "War-Ready Goremanticore (Heavy Armour)",
+                    "enemy_id": "0x015220",
+                    "infection_type": 3,
+                    "level": 88,
+                    "exp": 50400,
+                    "is_boss": true,
+                    "index": 10
+                }
+            ]
+        },
+        {
+            "stage_id": {
+                "id": 463,
+                "group_id": 36
+            },
+            "placement_type": "manual",
+            "enemies": [
+                {
+                    "comment": "War-Ready Ogre (Heavy Armour)",
+                    "enemy_id": "0x015510",
+                    "infection_type": 3,
+                    "level": 88,
+                    "exp": 50400,
+                    "is_boss": true,
+                    "index": 4
+                },
+                {
+                    "comment": "Wounded Axe Soldier Dwarf Orc",
+                    "enemy_id": "0x015821",
+                    "named_enemy_params_id": 1480,
+                    "level": 88,
+                    "exp": 2260,
+                    "index": 5
+                },
+                {
+                    "comment": "Wounded Axe Soldier Dwarf Orc",
+                    "enemy_id": "0x015821",
+                    "named_enemy_params_id": 1480,
+                    "level": 88,
+                    "exp": 2260,
+                    "index": 6
+                },
+                {
+                    "comment": "Wounded Axe Soldier Dwarf Orc",
+                    "enemy_id": "0x015821",
+                    "named_enemy_params_id": 1480,
+                    "level": 88,
+                    "exp": 2260,
+                    "index": 7
+                },
+                {
+                    "comment": "Wounded Axe Soldier Dwarf Orc",
+                    "enemy_id": "0x015821",
+                    "named_enemy_params_id": 1480,
+                    "level": 88,
+                    "exp": 2260,
+                    "index": 8
+                },
+                {
+                    "comment": "War-Ready Saurian (Light Armour)",
+                    "enemy_id": "0x010470",
+                    "infection_type": 2,
+                    "level": 88,
+                    "exp": 4200,
+                    "index": 9
+                },
+                {
+                    "comment": "War-Ready Saurian (Light Armour)",
+                    "enemy_id": "0x010470",
+                    "infection_type": 2,
+                    "level": 88,
+                    "exp": 4200,
+                    "index": 10
+                },
+                {
+                    "comment": "War-Ready Saurian (Light Armour)",
+                    "enemy_id": "0x010470",
+                    "infection_type": 2,
+                    "level": 88,
+                    "exp": 4200,
+                    "index": 11
+                }
+            ]
+        }
+    ],
+    "processes": [
+        {
+            "blocks": [
+                {
+                    "type": "Raw",
+                    "check_commands": [
+                        {"type": "CheckAreaRank", "Param1": 19, "Param2": 1},
+                        {"type": "StageNo", "Param1": 132}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "result_commands": [
+                        {"type": "QstLayoutFlagOn", "Param1": 5506},
+                        {"type": "MyQstFlagOn", "Param1": 0}
+                    ],
+                    "check_commands": [
+                        {"type": "IsEnemyFoundForOrder", "Param1": 132, "Param2": 70, "Param3": -1}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "announce_type": "Accept",
+                    "result_commands": [
+                        {"type": "CallGeneralAnnounce", "Param1": 0, "Param2": 100035}
+                    ],
+                    "check_commands": [
+                        {"type": "DieEnemy", "Param1": 132, "Param2": 70, "Param3": -1}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "announce_type": "Update",
+                    "result_commands": [
+                        {"type": "CallGeneralAnnounce", "Param1": 0, "Param2": 815},
+                        {"type": "QstLayoutFlagOn", "Param1": 5505}
+                    ],
+                    "check_commands": [
+                        {"type": "QuestOmSetTouch", "Param1": 132, "Param2": 0, "Param3": 0}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "announce_type": "CheckpointAndUpdate",
+                    "result_commands": [
+                        {"type": "CallGeneralAnnounce", "Param1": 0, "Param2": 100036},
+                        {"type": "QstLayoutFlagOff", "Param1": 5505},
+                        {"type": "QstLayoutFlagOff", "Param1": 5506},
+                        {"type": "MyQstFlagOn", "Param1": 1}
+                    ],
+                    "check_commands": [
+                        {"type": "MyQstFlagOn", "Param1": 2}
+                    ]
+                }
+            ]
+        },
+        {
+            "blocks": [
+                {
+                    "type": "Raw",
+                    "check_commands": [
+                        {"type": "MyQstFlagOn", "Param1": 0}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "result_commands": [
+                        {"type": "SetRandom", "Param1": 1, "Param2": 1, "Param3": 2}
+                    ]
+                }
+            ]
+        },
+        {
+            "blocks": [
+                {
+                    "type": "Raw",
+                    "check_commands": [
+                        {"type": "RandomEq", "Param1": 1, "Param2": 1}
+                    ]
+                },
+                {
+                    "type": "SpawnGroup",
+                    "groups": [0]
+                }
+            ]
+        },
+        {
+            "blocks": [
+                {
+                    "type": "Raw",
+                    "check_commands": [
+                        {"type": "RandomEq", "Param1": 1, "Param2": 2}
+                    ]
+                },
+                {
+                    "type": "SpawnGroup",
+                    "groups": [1]
+                }
+            ]
+        },
+        {
+            "blocks": [
+                {
+                    "type": "Raw",
+                    "check_commands": [
+                        {"type": "RandomEq", "Param1": 1, "Param2": 1},
+                        {"type": "MyQstFlagOn", "Param1": 1}
+                    ]
+                },
+                {
+                    "type": "SpawnGroup",
+                    "groups": [2],
+                    "check_commands": [
+                        {"type": "IsEnemyFoundForOrder", "Param1": 132, "Param2": 76, "Param3": -1}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "announce_type": "Update",
+                    "check_commands": [
+                        {"type": "DieEnemy", "Param1": 132, "Param2": 76, "Param3": -1}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "result_commands": [
+                        {"type": "MyQstFlagOn", "Param1": 2}
+                    ]
+                }
+            ]
+        },
+        {
+            "blocks": [
+                {
+                    "type": "Raw",
+                    "check_commands": [
+                        {"type": "RandomEq", "Param1": 1, "Param2": 2},
+                        {"type": "MyQstFlagOn", "Param1": 1}
+                    ]
+                },
+                {
+                    "type": "SpawnGroup",
+                    "groups": [3],
+                    "check_commands": [
+                        {"type": "IsEnemyFoundForOrder", "Param1": 132, "Param2": 36, "Param3": -1}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "announce_type": "Update",
+                    "check_commands": [
+                        {"type": "DieEnemy", "Param1": 132, "Param2": 36, "Param3": -1}
+                    ]
+                },
+                {
+                    "type": "Raw",
+                    "result_commands": [
+                        {"type": "MyQstFlagOn", "Param1": 2}
+                    ]
+                }
+            ]
+        }
+    ]
+}
