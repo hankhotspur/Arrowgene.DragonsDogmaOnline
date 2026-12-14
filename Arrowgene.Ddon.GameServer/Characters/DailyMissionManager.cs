@@ -30,6 +30,12 @@ namespace Arrowgene.Ddon.GameServer
             _Server = server;
         }
 
+        /// <summary>
+        /// Advances every regular mission with the given objective by amount for this player.
+        /// A mission that reaches its goal moves to RewardAvailable and counts toward every
+        /// milestone. If anything reached its goal, the returned queue holds the
+        /// "reward available" notice.
+        /// </summary>
         public PacketQueue ProgressMissions(GameClient client, DailyMissionObjective objective, uint amount = 1, DbConnection? connectionIn = null)
         {
             PacketQueue packets = new();
@@ -49,6 +55,7 @@ namespace Arrowgene.Ddon.GameServer
 			uint characterId = client.Character.CharacterId;
             Dictionary<uint, DailyMissionProgress> stored = _Server.Database.SelectRewardMissionProgress(characterId, connectionIn);
 
+            // Regular missions: advance, and count the ones that reach their goal.
             uint completedMissions = 0;
             foreach (DailyMission mission in missions)
             {
@@ -70,7 +77,8 @@ namespace Arrowgene.Ddon.GameServer
                 return packets;
             }
 
-            // Daily missions should count for special mission milestones
+            // Every completed regular mission counts toward every milestone. Milestones
+            // reaching their goal add nothing to any other milestone.
             foreach (DailyMission milestone in asset.SpecialRewards)
             {
                 DailyMissionProgress row = GetProgressRow(stored, milestone.MissionId);
@@ -80,7 +88,7 @@ namespace Arrowgene.Ddon.GameServer
                 }
             }
 
-            // Tell the client which missions have a reward waiting (it shows the "!" on the NPC)
+            // Tell the client which missions have a reward waiting (it shows the "!" on the NPC).
             HashSet<uint> knownIds = asset.DailyMissions.Concat(asset.SpecialRewards).Select(x => x.MissionId).ToHashSet();
             S2CDailyMissionRewardAvailableNtc ntc = new();
             foreach (DailyMissionProgress row in stored.Values.Where(x => x.State == DailyMissionState.RewardAvailable && knownIds.Contains(x.MissionId)))
@@ -92,6 +100,12 @@ namespace Arrowgene.Ddon.GameServer
             return packets;
         }
 
+        /// <summary>
+        /// Starts a new cycle for every mission with the given reset period by clearing all
+        /// players' progress on them. Time events are never reset here, because they have their
+        /// own fixed window. Progress is read from the database on every request, so there is no
+        /// in-memory state to refresh.
+        /// </summary>
         public int ResetMissions(DailyMissionPeriod period)
         {
             DailyMissionAsset asset = _Server.AssetRepository.DailyMissionAsset;

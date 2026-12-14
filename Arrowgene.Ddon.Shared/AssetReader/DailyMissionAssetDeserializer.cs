@@ -1,5 +1,7 @@
 using Arrowgene.Ddon.Shared.Asset;
 using Arrowgene.Logging;
+using Arrowgene.Ddon.Shared.Entity.Structure;
+using Arrowgene.Ddon.Shared.Model;
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
@@ -19,7 +21,7 @@ namespace Arrowgene.Ddon.Shared.AssetReader
         {
             "comment", "mission_id", "title", "reset_period", "objective", "goal", "sort_no",
             "icon_url", "image_url", "reward_code", "item_reward", "wallet_reward",
-            "unk_list_1", "unk_list_2", "unk_list_3", "unk_list_4"
+            "mail_item_reward", "mail_gp_reward", "mail_course_reward", "mail_legend_pawn_reward"
         };
 
         private static readonly HashSet<string> RewardKeys = new()
@@ -27,17 +29,11 @@ namespace Arrowgene.Ddon.Shared.AssetReader
             "comment", "item_id", "amount"
         };
 
-        // Entries of the four unknown lists. They all start with unk0, unk1, unk2;
-        // list 3 has a further unk4.
-        private static readonly HashSet<string> UnkEntryKeys = new()
-        {
-            "comment", "unk0", "unk1", "unk2", "unk3"
-        };
- 
-        private static readonly HashSet<string> UnkEntryKeysWithUnk4 = new()
-        {
-            "comment", "unk0", "unk1", "unk2", "unk3", "unk4"
-        };
+        private static readonly HashSet<string> WalletKeys = new() { "comment", "type", "value" };
+        private static readonly HashSet<string> MailItemKeys = new() { "comment", "attachment_id", "is_received", "item_id", "num" };
+        private static readonly HashSet<string> MailGPKeys = new() { "comment", "attachment_id", "is_received", "num", "type" };
+        private static readonly HashSet<string> MailCourseKeys = new() { "comment", "attachment_id", "is_received", "option_course_id", "option_course_lineup_id", "time", "display_name" };
+        private static readonly HashSet<string> MailPawnKeys = new() { "comment", "attachment_id", "is_received", "pawn_id", "name" };
 
         public DailyMissionAsset ReadPath(string path)
         {
@@ -191,15 +187,11 @@ namespace Arrowgene.Ddon.Shared.AssetReader
                 return null;
             }
 
-            if (!TryParseRewards(jMission, "wallet_reward", context, mission.WalletList))
-            {
-                return null;
-            }
-
-            if (!TryParseUnkList(jMission, "unk_list_1", context, mission.UnkList1, UnkEntryKeys, ReadUnk1Entry)
-                || !TryParseUnkList(jMission, "unk_list_2", context, mission.UnkList2, UnkEntryKeys, ReadUnk2Entry)
-                || !TryParseUnkList(jMission, "unk_list_3", context, mission.UnkList3, UnkEntryKeysWithUnk4, ReadUnk3Entry)
-                || !TryParseUnkList(jMission, "unk_list_4", context, mission.UnkList4, UnkEntryKeys, ReadUnk4Entry))
+            if (!TryParseList(jMission, "wallet_reward", context, mission.WalletList, WalletKeys, ReadWallet)
+                || !TryParseList(jMission, "mail_item_reward", context, mission.MailItemList, MailItemKeys, ReadMailItem)
+                || !TryParseList(jMission, "mail_gp_reward", context, mission.MailGPList, MailGPKeys, ReadMailGP)
+                || !TryParseList(jMission, "mail_course_reward", context, mission.MailCourseList, MailCourseKeys, ReadMailCourse)
+                || !TryParseList(jMission, "mail_legend_pawn_reward", context, mission.MailLegendPawnList, MailPawnKeys, ReadMailPawn))
             {
                 return null;
             }
@@ -254,7 +246,7 @@ namespace Arrowgene.Ddon.Shared.AssetReader
             return true;
         }
 
-        private static bool TryParseUnkList<T>(
+        private static bool TryParseList<T>(
             JsonElement jMission, string key, string context, List<T> target,
             HashSet<string> knownKeys, Func<JsonElement, string, T> readEntry) where T : class
         {
@@ -295,45 +287,64 @@ namespace Arrowgene.Ddon.Shared.AssetReader
             return true;
         }
  
-        private static DailyMissionUnk1 ReadUnk1Entry(JsonElement jEntry, string context)
+        private static DailyMissionWalletReward ReadWallet(JsonElement entry, string context)
         {
-            if (!TryReadULong(jEntry, "unk0", context, out ulong unk0)) return null;
-            if (!TryReadBool(jEntry, "unk1", context, out bool unk1)) return null;
-            if (!TryReadUInt(jEntry, "unk2", context, out uint unk2)) return null;
-            if (!TryReadUShort(jEntry, "unk3", context, out ushort unk3)) return null;
- 
-            return new DailyMissionUnk1() { Unk0 = unk0, Unk1 = unk1, Unk2 = unk2, Unk3 = unk3 };
+            if (!TryReadUInt(entry, "type", context, out uint type) ||
+                !TryReadUInt(entry, "value", context, out uint value)) return null;
+            if (type > byte.MaxValue || !Enum.IsDefined(typeof(WalletType), (WalletType)type))
+            {
+                Logger.Error($"{context}: invalid wallet type {type}. Skipping mission.");
+                return null;
+            }
+            return new() { Type = (WalletType)type, Value = value };
         }
- 
-        private static DailyMissionUnk2 ReadUnk2Entry(JsonElement jEntry, string context)
+
+        private static CDataMailAttachmentInfo ReadAttachment(JsonElement entry, string context)
         {
-            if (!TryReadULong(jEntry, "unk0", context, out ulong unk0)) return null;
-            if (!TryReadBool(jEntry, "unk1", context, out bool unk1)) return null;
-            if (!TryReadUInt(jEntry, "unk2", context, out uint unk2)) return null;
-            if (!TryReadUInt(jEntry, "unk3", context, out uint unk3)) return null;
- 
-            return new DailyMissionUnk2() { Unk0 = unk0, Unk1 = unk1, Unk2 = unk2, Unk3 = unk3 };
+            if (!TryReadULong(entry, "attachment_id", context, out ulong id) ||
+                !TryReadBool(entry, "is_received", context, out bool received)) return null;
+            return new() { AttachmentId = id, IsReceived = received };
         }
- 
-        private static DailyMissionUnk3 ReadUnk3Entry(JsonElement jEntry, string context)
+
+        private static CDataMailItemInfo ReadMailItem(JsonElement entry, string context)
         {
-            if (!TryReadULong(jEntry, "unk0", context, out ulong unk0)) return null;
-            if (!TryReadBool(jEntry, "unk1", context, out bool unk1)) return null;
-            if (!TryReadUInt(jEntry, "unk2", context, out uint unk2)) return null;
-            if (!TryReadUInt(jEntry, "unk3", context, out uint unk3)) return null;
-            if (!TryReadUInt(jEntry, "unk4", context, out uint unk4)) return null;
- 
-            return new DailyMissionUnk3() { Unk0 = unk0, Unk1 = unk1, Unk2 = unk2, Unk3 = unk3, Unk4 = unk4 };
+            var attachment = ReadAttachment(entry, context);
+            if (attachment == null || !TryReadUInt(entry, "item_id", context, out uint id) ||
+                !TryReadUShort(entry, "num", context, out ushort num)) return null;
+            return new() { AttachmentInfo = attachment, ItemId = id, Num = num };
         }
- 
-        private static DailyMissionUnk4 ReadUnk4Entry(JsonElement jEntry, string context)
+
+        private static CDataMailGPInfo ReadMailGP(JsonElement entry, string context)
         {
-            if (!TryReadULong(jEntry, "unk0", context, out ulong unk0)) return null;
-            if (!TryReadBool(jEntry, "unk1", context, out bool unk1)) return null;
-            if (!TryReadUInt(jEntry, "unk2", context, out uint unk2)) return null;
-            if (!TryReadString(jEntry, "unk3", context, out string unk3)) return null;
- 
-            return new DailyMissionUnk4() { Unk0 = unk0, Unk1 = unk1, Unk2 = unk2, Unk3 = unk3 };
+            var attachment = ReadAttachment(entry, context);
+            if (attachment == null || !TryReadUInt(entry, "num", context, out uint num) ||
+                !TryReadUInt(entry, "type", context, out uint type)) return null;
+            return new() { AttachmentInfo = attachment, Num = num, Type = type };
+        }
+
+        private static DailyMissionMailCourseReward ReadMailCourse(JsonElement entry, string context)
+        {
+            var attachment = ReadAttachment(entry, context);
+            if (attachment == null || !TryReadUInt(entry, "option_course_id", context, out uint courseId) ||
+                !TryReadUInt(entry, "option_course_lineup_id", context, out uint lineupId) ||
+                !TryReadUInt(entry, "time", context, out uint time)) return null;
+            return new()
+            {
+                AttachmentId = attachment.AttachmentId,
+                IsReceived = attachment.IsReceived,
+                OptionCourseId = courseId,
+                OptionCourseLineupId = lineupId,
+                Time = time,
+                DisplayName = ReadOptionalString(entry, "display_name")
+            };
+        }
+
+        private static CDataMailLegendPawnInfo ReadMailPawn(JsonElement entry, string context)
+        {
+            var attachment = ReadAttachment(entry, context);
+            if (attachment == null || !TryReadUInt(entry, "pawn_id", context, out uint id) ||
+                !TryReadString(entry, "name", context, out string name)) return null;
+            return new() { AttachmentInfo = attachment, PawnId = id, Name = name };
         }
 
         private static bool TryReadULong(JsonElement parent, string key, string context, out ulong value)

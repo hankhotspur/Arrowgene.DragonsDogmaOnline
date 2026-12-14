@@ -78,17 +78,17 @@ namespace Arrowgene.Ddon.GameServer.Handler
                     itemRewards[reward.ItemId] = itemRewards.GetValueOrDefault(reward.ItemId) + reward.Amount;
                 }
 
-                foreach (DailyMissionReward reward in mission.WalletList)
+                foreach (DailyMissionWalletReward reward in mission.WalletList)
                 {
-                    // For wallet rewards the JSON "item_id" is the wallet type (4 = silver tickets in the capture).
-                    WalletType walletType = (WalletType)reward.ItemId;
+                    // Wallet rewards now use the typed wallet identifier from the asset.
+                    WalletType walletType = reward.Type;
                     if (!Enum.IsDefined(walletType))
                     {
-                        Logger.Error(client, $"Daily mission {mission.MissionId} has an unknown wallet type {reward.ItemId}. Skipping that reward.");
+                        Logger.Error(client, $"Daily mission {mission.MissionId} has an unknown wallet type {reward.Type}. Skipping that reward.");
                         continue;
                     }
 
-                    walletRewards[walletType] = walletRewards.GetValueOrDefault(walletType) + reward.Amount;
+                    walletRewards[walletType] = walletRewards.GetValueOrDefault(walletType) + reward.Value;
                 }
             }
 

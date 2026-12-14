@@ -1,4 +1,4 @@
-﻿using Arrowgene.Ddon.Server;
+using Arrowgene.Ddon.Server;
 using Arrowgene.Ddon.Server.Network;
 using Arrowgene.Ddon.Shared.Asset;
 using Arrowgene.Ddon.Shared.Entity.PacketStructure;
@@ -38,13 +38,14 @@ namespace Arrowgene.Ddon.GameServer.Handler
 			uint characterId = client.Character.CharacterId;
             Dictionary<uint, DailyMissionProgress> progress = Server.Database.SelectRewardMissionProgress(characterId);
 
-            Populate(res.TimeEventList, asset, asset.TimeEvents, progress, now);
+            Populate(res.TimeEventList, res.CourseRewardInfoList, asset, asset.TimeEvents, progress, now);
 
             return res;
         }
 
         private static void Populate(
             List<CDataDailyMission> target,
+            List<CDataDailyMissionCourseRewardList> courseRewardInfoList,
             DailyMissionAsset asset,
             List<DailyMission> missions,
             Dictionary<uint, DailyMissionProgress> progress,
@@ -63,6 +64,10 @@ namespace Arrowgene.Ddon.GameServer.Handler
                 }
 
                 target.Add(mission.ToCData(begin, end, missionProgress, state));
+                if (mission.MailCourseList.Count > 0)
+                {
+                    courseRewardInfoList.Add(mission.ToCourseRewardInfo());
+                }
             }
         }
     }

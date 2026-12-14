@@ -158,12 +158,11 @@ namespace Arrowgene.Ddon.Shared.Entity
             Create(new CDataCycleContentsUnk.Serializer());
 
             Create(new CDataDailyMission.Serializer());
-            Create(new CDataDailyMissionDetail.Serializer());
             Create(new CDataDailyMissionReward.Serializer());
-            Create(new CDataDailyMissionUnk1.Serializer());
-            Create(new CDataDailyMissionUnk2.Serializer());
-            Create(new CDataDailyMissionUnk3.Serializer());
-            Create(new CDataDailyMissionUnk4.Serializer());
+            Create(new CDataDailyMissionRewardItem.Serializer());
+            Create(new CDataDailyMissionRewardWallet.Serializer());
+            Create(new CDataDailyMissionCourseReward.Serializer());
+            Create(new CDataDailyMissionCourseRewardList.Serializer());
 
             Create(new CDataDeliveredItem.Serializer());
             Create(new CDataDeliveredItemRecord.Serializer());

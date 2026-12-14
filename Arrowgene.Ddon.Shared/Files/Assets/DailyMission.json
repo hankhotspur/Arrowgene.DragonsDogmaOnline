@@ -1,10 +1,16 @@
 {
 	"comment": [
-        "This file handles all reward mission types: regular, special, event.",
-        "New entries can be added freely, but objective lists are fixed.",
-        "Daily and weekly reset periods are supported at the moment.",
-        "Icon size: 128x128px, banner size: 400x225px."
-    ],
+		"This file handles all reward mission types: regular, special, event.",
+		"New entries can be added freely, but objective lists are fixed.",
+		"Daily and weekly reset periods are supported at the moment.",
+		"Icon size: 128x128px, banner size: 400x225px.",
+		"wallet_reward uses type and value; item_reward retains item_id and amount.",
+		"Optional mail_item_reward, mail_gp_reward, mail_course_reward and mail_legend_pawn_reward arrays describe displayed attachments only.",
+		"mail_course_reward fields: attachment_id, is_received, option_course_id, option_course_lineup_id, time, optional display_name. Time unit is unverified.",
+		"mail_item_reward fields: attachment_id, is_received, item_id, num (uint16).",
+		"mail_gp_reward fields: attachment_id, is_received, num, type.",
+		"mail_legend_pawn_reward fields: attachment_id, is_received, pawn_id, name."
+	],
 	"daily_missions": [
 		{
 			"title": "[Daily] Clear quests",
@@ -17,8 +23,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Silver Ticket",
-					"item_id": 4,
-					"amount": 1
+					"type": 4,
+					"value": 1
 				}
 			],
 			"sort_no": 1
@@ -68,8 +74,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Silver Ticket",
-					"item_id": 4,
-					"amount": 1
+					"type": 4,
+					"value": 1
 				}
 			],
 			"sort_no": 2
@@ -136,8 +142,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Custom-made Service Ticket",
-					"item_id": 12,
-					"amount": 1
+					"type": 12,
+					"value": 1
 				}
 			],
 			"sort_no": 4
@@ -153,8 +159,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Custom-made Service Ticket",
-					"item_id": 12,
-					"amount": 1
+					"type": 12,
+					"value": 1
 				}
 			],
 			"sort_no": 4
@@ -170,8 +176,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Custom-made Service Ticket",
-					"item_id": 12,
-					"amount": 1
+					"type": 12,
+					"value": 1
 				}
 			],
 			"sort_no": 4
@@ -187,8 +193,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Silver Ticket",
-					"item_id": 4,
-					"amount": 1
+					"type": 4,
+					"value": 1
 				}
 			],
 			"sort_no": 10
@@ -221,8 +227,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Silver Ticket",
-					"item_id": 4,
-					"amount": 1
+					"type": 4,
+					"value": 1
 				}
 			],
 			"sort_no": 5
@@ -255,8 +261,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Custom-made Service Ticket",
-					"item_id": 12,
-					"amount": 1
+					"type": 12,
+					"value": 1
 				}
 			],
 			"sort_no": 5
@@ -274,8 +280,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Silver Ticket",
-					"item_id": 4,
-					"amount": 1
+					"type": 4,
+					"value": 1
 				}
 			],
 			"sort_no": 998
@@ -291,8 +297,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Silver Ticket",
-					"item_id": 4,
-					"amount": 3
+					"type": 4,
+					"value": 3
 				}
 			],
 			"sort_no": 998
@@ -308,8 +314,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Silver Ticket",
-					"item_id": 4,
-					"amount": 10
+					"type": 4,
+					"value": 10
 				}
 			],
 			"sort_no": 999
@@ -325,8 +331,8 @@
 			"wallet_reward": [
 				{
 					"comment": "Custom-made Service Ticket",
-					"item_id": 12,
-					"amount": 5
+					"type": 12,
+					"value": 5
 				}
 			],
 			"sort_no": 999

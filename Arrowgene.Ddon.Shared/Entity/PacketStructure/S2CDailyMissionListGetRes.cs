@@ -13,10 +13,12 @@ namespace Arrowgene.Ddon.Shared.Entity.PacketStructure
         {
             DailyMissionList = new List<CDataDailyMission>();
             SpecialRewardList = new List<CDataDailyMission>();
+			CourseRewardInfoList = new List<CDataDailyMissionCourseRewardList>();
         }
 
         public List<CDataDailyMission> DailyMissionList { get; set; }
         public List<CDataDailyMission> SpecialRewardList { get; set; }
+        public List<CDataDailyMissionCourseRewardList> CourseRewardInfoList { get; set; }
 
         public class Serializer : PacketEntitySerializer<S2CDailyMissionListGetRes>
         {
@@ -25,6 +27,7 @@ namespace Arrowgene.Ddon.Shared.Entity.PacketStructure
                 WriteServerResponse(buffer, obj);
                 WriteEntityList(buffer, obj.DailyMissionList);
                 WriteEntityList(buffer, obj.SpecialRewardList);
+                WriteEntityList(buffer, obj.CourseRewardInfoList);
             }
 
             public override S2CDailyMissionListGetRes Read(IBuffer buffer)
@@ -34,6 +37,7 @@ namespace Arrowgene.Ddon.Shared.Entity.PacketStructure
                 ReadServerResponse(buffer, obj);
                 obj.DailyMissionList = ReadEntityList<CDataDailyMission>(buffer);
                 obj.SpecialRewardList = ReadEntityList<CDataDailyMission>(buffer);
+                obj.CourseRewardInfoList = ReadEntityList<CDataDailyMissionCourseRewardList>(buffer);
 
                 return obj;
             }

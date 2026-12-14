@@ -36,18 +36,18 @@ namespace Arrowgene.Ddon.GameServer.Handler
 			uint characterId = client.Character.CharacterId;
             Dictionary<uint, DailyMissionProgress> progress = Server.Database.SelectRewardMissionProgress(characterId);
 
-            Populate(res.DailyMissionList, asset, asset.DailyMissions, progress, now);
-            Populate(res.SpecialRewardList, asset, asset.SpecialRewards, progress, now);
+            Populate(res.DailyMissionList, res.CourseRewardInfoList, asset, asset.DailyMissions, progress, now);
+            Populate(res.SpecialRewardList, res.CourseRewardInfoList, asset, asset.SpecialRewards, progress, now);
 
             // Time events (anniversary and similar) are not sent here. They use their
-            // own packet, S2C_DAILY_MISSION_EVENT_LIST_GET_RES (72.3.2), and need
-            // their own handler.
+            // own packet, S2C_DAILY_MISSION_EVENT_LIST_GET_RES (72.3.2), handled by DailyMissionEventListGetHandler.
 
             return res;
         }
 
         private static void Populate(
             List<CDataDailyMission> target,
+            List<CDataDailyMissionCourseRewardList> courseRewardInfoList,
             DailyMissionAsset asset,
             List<DailyMission> missions,
             Dictionary<uint, DailyMissionProgress> progress,
@@ -66,6 +66,10 @@ namespace Arrowgene.Ddon.GameServer.Handler
                 }
 
                 target.Add(mission.ToCData(begin, end, missionProgress, state));
+                if (mission.MailCourseList.Count > 0)
+                {
+                    courseRewardInfoList.Add(mission.ToCourseRewardInfo());
+                }
             }
         }
     }
