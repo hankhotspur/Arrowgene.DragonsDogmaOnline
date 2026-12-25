@@ -151,6 +151,7 @@ namespace Arrowgene.Ddon.Shared.AssetReader
                         IsRequired = isRequired,
                         RepopWaitSecond = repopWaitSecond,
                         QuestScheduleId = questScheduleId,
+                        Subgroup = jEnemy.TryGetProperty("subgroup_id", out JsonElement jEnemySubGroupId) ? jEnemySubGroupId.GetByte() : enemyGroup.SubGroupId,
                     };
 
                     ApplyOptionalEnemyKeys(jEnemy, questEnemy);
